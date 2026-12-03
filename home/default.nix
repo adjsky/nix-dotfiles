@@ -49,7 +49,6 @@
     beam29Packages.erlang
     beam29Packages.elixir_1_20
     rebar3
-    colima
     sops
     age
     just
@@ -72,12 +71,13 @@
     bat
     frankenphp
     dust
-    docker
+    podman
     commitizen
     nix-sweep
     vsce
     github-cli
     python314
+    android-studio
   ];
 
   home.file = with config.lib.file; {
