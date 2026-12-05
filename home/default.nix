@@ -90,6 +90,7 @@
   };
 
   home.sessionVariables = {
+    CAPACITOR_ANDROID_STUDIO_PATH = "${pkgs.android-studio}/Applications/Android Studio.app";
     RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
   };
 
