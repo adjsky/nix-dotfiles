@@ -1,29 +1,45 @@
 { config }:
+let
+  personal = {
+    IdentityFile = config.sops.secrets."ssh/pers/private_key".path;
+    IdentitiesOnly = true;
+  };
+  work = {
+    IdentityFile = config.sops.secrets."ssh/work/private_key".path;
+    IdentitiesOnly = true;
+  };
+in
 {
   enable = true;
   enableDefaultConfig = false;
-  matchBlocks = {
-    "github-pers" = {
-      hostname = "ssh.github.com";
-      port = 443;
-      identityFile = config.sops.secrets."ssh/pers/private_key".path;
-      identitiesOnly = true;
+
+  settings = {
+    "github-pers" = personal // {
+      HostName = "ssh.github.com";
+      Port = 443;
     };
-    "github-work" = {
-      hostname = "ssh.github.com";
-      port = 443;
-      identityFile = config.sops.secrets."ssh/work/private_key".path;
-      identitiesOnly = true;
+
+    "github-work" = work // {
+      HostName = "ssh.github.com";
+      Port = 443;
     };
-    "adjika.dev" = {
-      hostname = "195.200.29.83";
-      user = "root";
-      identityFile = config.sops.secrets."ssh/pers/private_key".path;
-      identitiesOnly = true;
+
+    "adjika.dev" = personal // {
+      HostName = "195.200.29.83";
+      User = "root";
     };
-    "localhost.run" = {
-      identityFile = config.sops.secrets."ssh/pers/private_key".path;
-      identitiesOnly = true;
+
+    "vps" = personal // {
+      HostName = "62.84.96.232";
+      User = "root";
+    };
+
+    "realme" = personal // {
+      HostName = "127.0.0.1";
+      Port = 2222;
+      User = "adjika";
+      ProxyJump = "vps";
+      HostKeyAlias = "realme";
     };
   };
 }
