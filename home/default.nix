@@ -78,6 +78,7 @@
     github-cli
     python314
     android-studio
+    burpsuite
   ];
 
   home.file = with config.lib.file; {
