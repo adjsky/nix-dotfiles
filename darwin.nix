@@ -82,6 +82,7 @@ let
           "zen"
           "tableplus"
           "codex"
+          "burp-suite"
         ];
       };
     };
